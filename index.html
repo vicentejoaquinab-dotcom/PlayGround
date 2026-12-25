@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10130f">
+<title>Echoes of Azeroth — Last Light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game-shell">
+  <canvas id="world" aria-label="Echoes of Azeroth game world"></canvas>
+  <div class="vignette"></div>
+  <header class="top-hud hidden" id="topHud">
+    <div class="brand-mark"><span>✦</span><div><b>LAST LIGHT</b><small>THE PLAGUELANDS</small></div></div>
+    <div class="run-stats"><div class="stat"><small>ELAPSED</small><b id="timer">00:00</b></div><div class="stat"><small>LEVEL</small><b id="level">01</b></div><div class="stat"><small>FALLEN</small><b id="kills">0</b></div></div>
+    <button class="icon-button" id="pauseBtn" aria-label="Pause">Ⅱ</button>
+  </header>
+  <section class="bottom-hud hidden" id="bottomHud">
+    <div class="hero-portrait" id="heroPortrait">✦</div>
+    <div class="vitals"><div class="bar-label"><span>VITALITY</span><b id="hpText">100 / 100</b></div><div class="bar hp"><i id="hpBar"></i></div><div class="bar-label xp-label"><span>EXPERIENCE</span><b id="xpText">0 / 20</b></div><div class="bar xp"><i id="xpBar"></i></div></div>
+    <div class="weapon-chip"><span id="weaponIcon">✦</span><div><small>BOUND SPELL</small><b id="weaponName">Arcane Bolt</b></div><em id="weaponLevel">I</em></div>
+  </section>
+  <div id="toast" class="toast"></div>
+  <div id="overlay" class="overlay">
+    <section class="panel title-panel" id="titlePanel">
+      <div class="eyebrow"><i></i> A SURVIVORS TALE <i></i></div>
+      <h1>Echoes of<br><span>Azeroth</span></h1>
+      <p class="subtitle">When the Scourge rises, legends stand alone.</p>
+      <div class="rule"><span>✦</span></div>
+      <p class="select-label">CHOOSE YOUR CHAMPION</p>
+      <div class="hero-select" id="heroSelect"></div>
+      <button class="primary-btn" id="startBtn">ENTER THE PLAGUELANDS <span>→</span></button>
+      <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE <span>·</span> AUTO-CAST SPELLS <span>·</span> SURVIVE 6 MINUTES</div>
+      <div class="fineprint">A fan-made tribute · No heroes fall alone</div>
+    </section>
+    <section class="panel modal-panel hidden" id="levelPanel">
+      <div class="eyebrow"><i></i> A MOMENT OF CLARITY <i></i></div><h2>Choose a <span>blessing</span></h2><p class="modal-copy">The light answers your call. Choose wisely.</p><div class="upgrade-list" id="upgradeList"></div><p class="modal-foot">PRESS 1, 2 OR 3 TO CHOOSE</p>
+    </section>
+    <section class="panel modal-panel hidden" id="pausePanel"><div class="eyebrow"><i></i> THE BATTLE WAITS <i></i></div><h2>Take a <span>breath</span></h2><p class="modal-copy">The Plaguelands can wait a moment.</p><button class="primary-btn" id="resumeBtn">RETURN TO BATTLE <span>→</span></button><div class="modal-foot">PRESS ESC TO RESUME</div></section>
+    <section class="panel modal-panel hidden" id="endPanel"><div class="eyebrow"><i></i> THE CHRONICLES REMEMBER <i></i></div><h2 id="endTitle">The light <span>endures</span></h2><p class="modal-copy" id="endCopy"></p><div class="run-summary" id="runSummary"></div><button class="primary-btn" id="againBtn">FIGHT AGAIN <span>→</span></button></section>
+  </div>
+  <div class="mobile-controls hidden" id="mobileControls"><div id="stick" class="stick"><i></i></div><div class="mobile-tip">MOVE</div></div>
+  <div class="boss-banner hidden" id="bossBanner"><span>☠</span><div><small>THE SCOURGE COMMANDER</small><b id="bossName">ABOMINATION</b></div><div class="boss-bar"><i id="bossBar"></i></div></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
